@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Placeholder hero image">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8f0f7"/>
+      <stop offset="1" stop-color="#cfe0c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="640" fill="#f3e6d3"/>
+  <rect x="440" y="0" width="360" height="400" fill="url(#sky)"/>
+  <path d="M440 300 Q560 230 680 290 T800 270 V400 H440z" fill="#8fb27a"/>
+  <rect x="520" y="300" width="40" height="28" fill="#b5483e"/>
+  <rect x="610" y="0" width="12" height="400" fill="#e9c99a"/>
+  <rect x="440" y="195" width="360" height="12" fill="#e9c99a"/>
+  <circle cx="300" cy="230" r="48" fill="#e6b9a0"/>
+  <path d="M170 640 Q180 360 300 330 Q420 360 430 640z" fill="#b8a2cf"/>
+  <circle cx="570" cy="300" r="50" fill="#e0b79e"/>
+  <path d="M470 640 Q480 380 570 350 Q700 380 720 640z" fill="#8a9c7e"/>
+  <text x="400" y="620" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#5a3a87">Replace with images/hero.jpg</text>
+</svg>

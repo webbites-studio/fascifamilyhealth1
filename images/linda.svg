@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 560" role="img" aria-label="Placeholder portrait">
+  <rect width="440" height="560" fill="#d9d4cc"/>
+  <path d="M130 250 Q120 120 220 110 Q320 120 310 250 Q320 330 290 380 H150 Q120 330 130 250z" fill="#8a6247"/>
+  <ellipse cx="220" cy="240" rx="72" ry="88" fill="#e8c2a6"/>
+  <path d="M40 560 Q50 400 220 390 Q390 400 400 560z" fill="#5a1f55"/>
+  <text x="220" y="535" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#fff">Replace with images/linda.jpg</text>
+</svg>
