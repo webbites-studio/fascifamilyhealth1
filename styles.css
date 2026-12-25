@@ -18,6 +18,14 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 100px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 body {
@@ -27,6 +35,8 @@ body {
     line-height: 1.7;
     color: var(--text);
     background: var(--bg);
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: rgba(90, 58, 135, 0.15);
 }
 
 img {
@@ -40,7 +50,7 @@ a {
 }
 
 .container {
-    width: min(1472px, 100% - 48px);
+    width: min(1472px, 100% - 48px - env(safe-area-inset-left) - env(safe-area-inset-right));
     margin-inline: auto;
 }
 
@@ -55,7 +65,7 @@ h2 {
 }
 
 h1 {
-    font-size: clamp(3rem, 7vw, 6.2rem);
+    font-size: clamp(2.4rem, 7vw, 6.2rem);
 }
 
 h1 em {
@@ -91,6 +101,8 @@ h3 {
 
 .btn {
     display: inline-block;
+    min-height: 48px;
+    text-align: center;
     padding: 0.85rem 1.5rem;
     border-radius: 6px;
     border: 2px solid var(--purple);
@@ -367,7 +379,7 @@ h3 {
     grid-template-columns: 440px 1fr;
     gap: 80px;
     align-items: center;
-    width: min(1180px, 100% - 48px);
+    width: min(1180px, 100% - 48px - env(safe-area-inset-left) - env(safe-area-inset-right));
 }
 
 .provider img {
@@ -475,6 +487,25 @@ h3 {
     text-underline-offset: 4px;
 }
 
+.contact-img {
+    height: auto;
+    width: 100%;
+    max-width: 22rem;
+    margin: 4px 0;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+.contact-img[src*="phone"] {
+    max-width: 12rem;
+}
+
+.brand img {
+    border-radius: 12px;
+}
+
 .site-footer {
     background: #fff;
     padding: 28px 0;
@@ -486,10 +517,66 @@ h3 {
     margin: 0;
 }
 
+.site-footer .credit {
+    margin-top: 6px;
+    font-size: 0.85rem;
+}
+
+.site-footer .credit a {
+    color: var(--purple);
+    text-underline-offset: 3px;
+}
+
 /* Responsive */
 @media (max-width: 1100px) {
+    html {
+        scroll-padding-top: 140px;
+    }
+
+    .header-inner {
+        flex-wrap: wrap;
+        row-gap: 0;
+        padding-top: 10px;
+        min-height: 0;
+    }
+
+    .brand img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .header-cta {
+        padding: 0.7rem 1.2rem;
+        font-size: 1.05rem;
+    }
+
     .nav {
+        order: 3;
+        flex: 0 0 100%;
+        gap: 8px;
+        margin: 8px -4px 0;
+        padding-bottom: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav::-webkit-scrollbar {
         display: none;
+    }
+
+    .nav a {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 14px;
+        font-size: 1.05rem;
+        white-space: nowrap;
+    }
+
+    .hero {
+        padding: 72px 0;
     }
 
     .hero-grid,
@@ -500,7 +587,15 @@ h3 {
         gap: 48px;
     }
 
-    .card-grid,
+    .mission,
+    .services,
+    .memberships,
+    .steps,
+    .provider,
+    .contact {
+        padding-block: 72px;
+    }
+
     .steps-grid {
         grid-template-columns: 1fr;
     }
@@ -520,22 +615,39 @@ h3 {
     }
 }
 
+/* Tablet: two-column cards, the odd card spans the full row */
+@media (min-width: 701px) and (max-width: 1100px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card-grid .card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 600px) {
     body {
         font-size: 16px;
     }
 
-    .header-inner {
-        min-height: 76px;
-    }
-
     .brand img {
-        width: 44px;
-        height: 44px;
+        width: 40px;
+        height: 40px;
     }
 
     .brand-text strong {
-        font-size: 1.15rem;
+        font-size: 1.1rem;
+    }
+
+    .brand-text small {
+        font-size: 0.85rem;
     }
 
     .header-cta {
@@ -543,15 +655,70 @@ h3 {
     }
 
     .hero {
-        padding: 60px 0;
+        padding: 48px 0;
+    }
+
+    .hero h1 {
+        margin-bottom: 1.25rem;
     }
 
     .lead,
     .hero .lead {
-        font-size: 1.2rem;
+        font-size: 1.15rem;
+    }
+
+    .mission,
+    .services,
+    .memberships,
+    .steps,
+    .provider,
+    .contact {
+        padding-block: 56px;
+    }
+
+    .services h2,
+    .memberships h2 {
+        margin-bottom: 2rem;
+    }
+
+    .mission p,
+    .card p,
+    .steps-grid p {
+        font-size: 1.1rem;
+    }
+
+    .actions {
+        flex-direction: column;
+        margin-top: 2rem;
+    }
+
+    .actions .btn,
+    .contact-copy .btn,
+    .memberships .btn {
+        display: block;
+        width: 100%;
     }
 
     .card {
-        padding: 28px;
+        padding: 24px;
+    }
+
+    .price span {
+        font-size: 2.6rem;
+    }
+
+    .text-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .contact-details {
+        font-size: 1.15rem;
+    }
+
+    .contact-details a {
+        display: inline-block;
+        padding: 6px 0;
     }
 }
